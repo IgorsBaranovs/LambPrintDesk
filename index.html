@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101310">
+  <meta name="description" content="Учет катушек филамента, расчёт стоимости 3D-печати и история работ.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>LambPrint Desk — учёт 3D-печати</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="LambPrint Desk — главная">
+        <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 29V11h6v13h10v5H8Zm15-18h9v5h-9v13h-6V11h6Z" fill="currentColor"/><circle cx="31" cy="28" r="3" fill="#b9f36a"/></svg></span>
+        <span class="brand-copy"><strong>LambPrint</strong><small>DESK STUDIO</small></span>
+      </a>
+      <div class="side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">◫</span>Обзор</button>
+        <button class="nav-item" data-view="inventory"><span class="nav-icon">▤</span>Склад катушек<span class="nav-count" id="spool-count">0</span></button>
+        <button class="nav-item" data-view="calculator"><span class="nav-icon">＋</span>Новый расчёт</button>
+        <button class="nav-item" data-view="history"><span class="nav-icon">◷</span>История печати</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-card"><span class="status-dot"></span><div><b>Данные на устройстве</b><small>Синхронизация не включена</small></div></div>
+        <button class="nav-item settings-link" data-view="settings"><span class="nav-icon">⚙</span>Настройки</button>
+        <div class="sidebar-foot">LambPrint Desk <span>v1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark small"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 29V11h6v13h10v5H8Zm15-18h9v5h-9v13h-6V11h6Z" fill="currentColor"/><circle cx="31" cy="28" r="3" fill="#b9f36a"/></svg></span><strong>LambPrint<span> Desk</span></strong></div>
+        <div class="breadcrumb" id="breadcrumb">Рабочее пространство <span>/</span> Обзор</div>
+        <div class="top-actions"><span class="today-label" id="today-label"></span><button class="avatar" title="Локальный профиль">LP</button></div>
+      </header>
+      <div id="view-container" class="view-container"></div>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Навигация">
+    <button class="mobile-nav-item active" data-view="dashboard"><span>◫</span><small>Обзор</small></button>
+    <button class="mobile-nav-item" data-view="inventory"><span>▤</span><small>Склад</small></button>
+    <button class="mobile-nav-item primary" data-view="calculator"><span>＋</span><small>Расчёт</small></button>
+    <button class="mobile-nav-item" data-view="history"><span>◷</span><small>История</small></button>
+  </nav>
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+  <script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));</script>
+</body>
+</html>
